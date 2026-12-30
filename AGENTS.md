@@ -12,7 +12,7 @@ interfaces and artifacts before handoff.
 
 ## Code Exploration & Reading Strategy
 - **Graph first:** Always call `codegraph_explore` first (or `rtk codegraph explore "QUERY"` / `codegraph explore "QUERY"` via `Bash` if MCP tools are unavailable) for any structural question, symbol lookup, call flow, or blast-radius check.
-- **Delegate bulk reading:** If CodeGraph leaves **>3 files or >500 lines** to inspect, spawn a read-only sub-agent (`Explore`) instructed to return *only* concise findings, `file:line` references, and short excerpts.
+- **Delegate bulk reading:** If CodeGraph leaves **>3 files or >500 lines** to inspect, spawn a read-only sub-agent (Claude Code: `code-tracer`) that returns *only* concise findings, `file:line` references, and short excerpts.
 - **Targeted line reads:** For smaller inspections, locate exact symbols/lines first, then use `Read` with explicit `offset` and `limit` (**max 260 lines** per call, staying under `context-mode`'s 16KB cap). For analyzing or filtering large files (>15KB), use `ctx_execute` instead of chunked `Read` loops.
 - **Trust graph output:** Treat returned CodeGraph snippets as already read; do not re-verify with `grep` or `Read` unless a staleness warning (`⚠`) appears.
 
